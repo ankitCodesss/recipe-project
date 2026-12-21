@@ -1,14 +1,13 @@
 import { Route, Routes, Link } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import PageMetadata from './components/PageMetadata';
-import CustomCursor from './components/CustomCursor';
 import Home from './pages/Home';
 import RecipeDetail from './pages/ReceipeDetail';
 import NotFound from './pages/NotFound';
 import Information from './pages/Information';
 
 export default function App() {
-  return <><PageMetadata /><CustomCursor /><Navbar /><Routes>
+  return <><PageMetadata /><Navbar /><Routes>
     <Route path="/" element={<Home />} />
     <Route path="/recipe/:id" element={<RecipeDetail />} />
     {['about', 'contact', 'privacy'].map(page => <Route key={page} path={'/' + page} element={<Information page={page} />} />)}
