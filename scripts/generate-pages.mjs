@@ -1,7 +1,7 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { recipes } from '../src/data/recipes.js';
 
-const publisherId = process.env.ADSENSE_PUBLISHER_ID?.trim();
+const publisherId = (process.env.ADSENSE_PUBLISHER_ID || 'pub-3622755701878546').trim();
 if (publisherId && !/^pub-\d{16}$/.test(publisherId)) {
   throw new Error('ADSENSE_PUBLISHER_ID must be pub- followed by 16 digits');
 }
