@@ -1,99 +1,53 @@
-import axios from "axios";
-import React, { useEffect, useState } from "react";
-import RecipeCard from "../components/RecipeCard";
+import { useEffect, useRef, useState } from 'react';
+import { gsap } from 'gsap';
+import RecipeCard from '../components/RecipeCard';
+import { recipes as collection } from '../data/recipes';
 
-function Home() {
-  const [recipes, setRecipes] = useState([]);
-  const [total, setTotal] = useState(0);
-  const [errorMsg, setErrorMsg] = useState("");
-  const [searchQuery, setSearchQuery] = useState("");
-  
-  // 👉 Custom hook ki jagah direct useState use karein
-  const [loading, setLoading] = useState(true);
 
-  async function fetchRecipes(skipCount, query) {
-    setLoading(true);
-    try {
-      let url = `https://dummyjson.com/recipes?limit=6&skip=${skipCount}`;
-      if (query) {
-        url = `https://dummyjson.com/recipes/search?limit=6&skip=${skipCount}&q=${query}`;
-      }
-      const { data } = await axios.get(url);
-      setRecipes((prev) =>
-        skipCount === 0 ? data.recipes : [...prev, ...data.recipes],
-      );
-      setTotal(data.total);
-    } catch (error) {
-      setErrorMsg("Please try again later.");
-    } finally {
-      setLoading(false);
-    }
+
+export default function Home() {
+  const [recipes, setRecipes] = useState([]); const [query, setQuery] = useState(''); const [draft, setDraft] = useState('');
+  const [total, setTotal] = useState(0); const [loading, setLoading] = useState(true); const [error, setError] = useState(''); const requestId = useRef(0); const gridRef = useRef(null);
+  function load(search = '', skip = 0) {
+    const terms = search.toLowerCase().split(/\s+/).filter(Boolean);
+    const matches = collection.filter(recipe => terms.every(term =>
+      [recipe.name, recipe.cuisine, ...recipe.ingredients].join(' ').toLowerCase().includes(term)
+    ));
+    setRecipes(current => skip ? [...current, ...matches.slice(skip, skip + 9)] : matches.slice(0, 9));
+    setTotal(matches.length);
+    setLoading(false);
+    setError('');
   }
-
   useEffect(() => {
-    fetchRecipes(0);
+    const requestSequence = requestId;
+    const timer = window.setTimeout(() => load(), 0);
+    return () => { window.clearTimeout(timer); requestSequence.current++; };
   }, []);
-
-  function handleSearch(e) {
-    e.preventDefault();
-    const form = new FormData(e.target);
-    let query = form.get("query").trim();
-    setSearchQuery(query);
-    fetchRecipes(0, query);
-  }
-
-  if (errorMsg) {
-    return (
-      <main className="max-w-6xl mx-auto px-4 py-8">
-        <p className="text-accent text-center">{errorMsg}</p>
-      </main>
-    );
-  }
-
-  return (
-    <main className="max-w-6xl mx-auto px-4 py-8">
-      <form
-        onSubmit={handleSearch}
-        className="flex gap-2 max-w-md mx-auto mb-8"
-      >
-        <input
-          type="text"
-          name="query"
-          placeholder="Search recipes..."
-          className="flex-1 border border-border rounded px-3 py-2 bg-card text-text outline-none focus:border-accent"
-        />
-        <button
-          type="submit"
-          className="bg-accent hover:bg-accent-hover text-white rounded px-4 py-2 font-medium"
-        >
-          Search
-        </button>
-      </form>
-
-      {loading && <p className="text-center py-6 text-muted">Loading...</p>}
-      {!loading && recipes.length === 0 && (
-        <p className="text-center py-6 text-muted">{`No recipes found for '${searchQuery}'`}</p>
-      )}
-
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {recipes.map((recipe, index) => (
-          <RecipeCard key={`${recipe.id}-${index}`} recipe={recipe} />
-        ))}
-      </div>
-
-      {recipes.length < total && (
-        <div className="text-center mt-8">
-          <button
-            type="button"
-            onClick={() => fetchRecipes(recipes.length, searchQuery)}
-            className="bg-accent hover:bg-accent-hover text-white rounded px-6 py-2 font-medium"
-          >
-            Load More
-          </button>
-        </div>
-      )}
-    </main>
-  );
+  useEffect(() => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    const ctx = gsap.context(() => {
+      gsap.fromTo('.hero-content > *', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: .65, stagger: .08, ease: 'power2.out', clearProps: 'all' });
+      gsap.fromTo('.hero-visual', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .8, delay: .12, ease: 'power2.out', clearProps: 'all' });
+    });
+    return () => ctx.revert();
+  }, []);
+  useEffect(() => {
+    if (!gridRef.current || matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    const cards = gridRef.current.children;
+    const tween = gsap.fromTo(cards, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .42, stagger: .055, ease: 'power2.out', clearProps: 'all' });
+    return () => tween.kill();
+  }, [recipes]);
+  function search(event) { event.preventDefault(); const clean = draft.trim(); setQuery(clean); load(clean); }
+  return <main>
+    <section className="hero" aria-labelledby="hero-title"><div className="hero-content"><div className="eyebrow"><span className="eyebrow-line"/> THE ART OF TASTE <span className="eyebrow-line"/></div><h1 id="hero-title">Good food.<br/><em>Beautifully</em> discovered.</h1><p>A considered collection of recipes for the curious cook and the everyday table.</p><a className="hero-cta" href="#collection">Explore the collection <span aria-hidden="true">↓</span></a><div className="hero-footnote">A little inspiration<br/>for what’s cooking.</div></div><div className="hero-visual"><div className="hero-photo"><img src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?auto=format&fit=crop&w=1300&q=85" alt="Beautifully plated seasonal meal with fresh ingredients" fetchPriority="high" /></div><span className="photo-caption">A TABLE WORTH GATHERING AROUND</span><span className="hero-stamp">FRESH<br/><b>FINDS</b><br/>01 — 26</span></div><span className="hero-side-label">SEASONAL IDEAS · EVERYDAY MAGIC</span></section>
+    <section className="collection section-shell" id="collection"><div className="section-heading"><div><div className="eyebrow section-kicker">THE COLLECTION <span className="eyebrow-line"/></div><h2>Find your next<br/><em>favorite.</em></h2></div><p>From weeknight comforts to the dishes worth slowing down for.</p></div>
+      <form className="search-form" onSubmit={search} role="search"><label className="sr-only" htmlFor="recipe-search">Search recipes</label><span className="search-icon" aria-hidden="true">⌕</span><input id="recipe-search" value={draft} onChange={e=>setDraft(e.target.value)} placeholder="Search by dish, ingredient, cuisine…" /><button type="submit">Search <span aria-hidden="true">↗</span></button></form>
+      <div className="results-line"><span>{query ? `RESULTS FOR “${query}”` : 'A FEW GOOD THINGS'}</span><span>{!loading && `${total} ${total===1?'RECIPE':'RECIPES'}`}</span></div>
+      {loading && <div className="status-panel" role="status"><span className="loader"/> Gathering something delicious…</div>}
+      {error && <div className="status-panel error-panel" role="alert"><p>{error}</p><button className="text-button" onClick={()=>load(query)}>Try again ↗</button></div>}
+      {!loading && !error && recipes.length===0 && <div className="status-panel">No recipes found for “{query}”. Try another ingredient or cuisine.</div>}
+      <div className="recipe-grid" ref={gridRef}>{recipes.map((recipe,index)=><RecipeCard key={recipe.id} recipe={recipe} index={index}/>)}</div>
+      {!loading && !error && recipes.length<total && <div className="load-more-wrap"><button className="load-more" onClick={()=>load(query,recipes.length)}>Load more recipes <span>↓</span></button></div>}
+    </section>
+  </main>;
 }
-
-export default Home;

@@ -1,16 +1,27 @@
-# React + Vite
+# RecipeFinder
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A responsive recipe collection built with React and Vite.
 
-Currently, two official plugins are available:
+## Run locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Install dependencies with npm install, then run npm run dev.
 
-## React Compiler
+## Edit recipes
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+The 15 local recipe drafts are in src/data/recipes.js. Review and test them before publishing. Photos are illustrative and may differ from the recipes. Confirm image rights and replace photos as needed.
 
-## Expanding the ESLint configuration
+## Contact
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Set VITE_CONTACT_EMAIL in a local .env file to your actual contact email, then rebuild. Without it the contact page shows a placeholder message.
+
+## Publishing
+
+Run npm run build to create dist. Configure your host to serve index.html for app routes. Review the privacy page against your actual hosting, advertising and analytics services before going live.
+
+## Checks
+
+Run npm run lint and npm run build.
+
+## Search visibility
+
+The production build generates readable HTML and recipe structured data for each local recipe. Set the SITE_URL environment variable to your published website origin when building to also generate a sitemap and canonical links. Host the contents of dist and enable SPA fallback for other routes. Submit the sitemap in Google Search Console after verifying your domain. Search rankings and approval for ads are not guaranteed.

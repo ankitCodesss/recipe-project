@@ -1,19 +1,5 @@
-import React from 'react'
-import { Link, Outlet } from 'react-router-dom';
+import { Link, NavLink } from 'react-router-dom';
 
-function Navbar() {
-  return (
-      <header className="sticky top-0 z-10 bg-card border-b border-border">
-        <nav className="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
-          <Link to="/" className="font-serif font-bold text-xl text-accent">
-            RecipeFinder
-          </Link>
-          <Link to="/" className="text-text hover:text-accent font-medium">
-            Home
-          </Link>
-        </nav>
-      </header>
-    );
+export default function Navbar() {
+  return <header className="nav-wrap" id="top"><nav className="navbar" aria-label="Main navigation"><Link to="/" className="wordmark"><span className="brand-mark" aria-hidden="true">✳</span> RecipeFinder</Link><span className="nav-note">THE ART OF TASTE</span><NavLink to="/" className="nav-home">Discover <span aria-hidden="true">↗</span></NavLink></nav></header>;
 }
-
-export default Navbar;

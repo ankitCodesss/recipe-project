@@ -1,0 +1,72 @@
+const photos = {
+  pasta: '1551180820-84602b39eb2b',
+  salad: '1512621776951-a57141f2eefd',
+  toast: '1525351484163-7529414344d8',
+  soup: '1547592180-85f173990554',
+  rice: '1512058560366-cd2427ff65a9',
+  curry: '1603894584373-5ac82b2ae398',
+  eggs: '1482049016688-2d3e1b311543',
+  oats: '1517673132405-a56a62b18caf',
+  pancakes: '1528207776546-365bb710ee93',
+  vegetables: '1518977676601-b53f82aba655',
+  beans: '1546069901-ba9599a7e63c',
+  noodles: '1569718212165-3a8278d5f624',
+  chickpeas: '1567188040759-fb8a883dc6d8',
+  potatoes: '1585109649139-366815a0d713',
+  yogurt: '1488477181946-6428a0291777'
+};
+
+// Editorial recipe drafts. Photos are illustrative and may differ from the finished dish.
+const entries = [
+  ['Lemon Garlic Spaghetti','Italian','pasta',10,15,2,
+    ['200 g spaghetti','3 garlic cloves, sliced','1 lemon, zest and juice','3 tbsp olive oil','30 g grated Parmesan','Salt and black pepper'],
+    ['Boil the spaghetti in salted water according to the packet. Reserve ½ cup pasta water, then drain.','Warm the oil over medium-low heat. Cook the garlic for 1 minute without browning.','Toss in the pasta, lemon zest and juice. Add a little pasta water to loosen, then finish with Parmesan and pepper.']],
+  ['Crunchy Garden Chickpea Salad','Mediterranean','salad',15,0,2,
+    ['1 can (400 g) chickpeas, drained','1 cucumber, diced','2 tomatoes, diced','½ red onion, thinly sliced','2 tbsp olive oil','1 tbsp lemon juice','Salt and parsley to taste'],
+    ['Rinse and drain the chickpeas. Chop the cucumber, tomatoes and onion.','Whisk the oil and lemon juice with salt. Toss with the vegetables and chickpeas.','Scatter parsley over the salad and serve chilled or at room temperature.']],
+  ['Avocado Egg Toast','American','toast',10,8,2,
+    ['2 slices sourdough','1 ripe avocado','2 eggs','1 tsp lemon juice','Salt and pepper'],
+    ['Toast the bread. Mash the avocado with lemon juice and salt.','Simmer the eggs in water for about 10 minutes until firm, then cool in cold water and peel.','Spread avocado on the toast, slice the eggs on top and season with pepper.']],
+  ['Roasted Tomato Soup','European','soup',10,35,4,
+    ['800 g ripe tomatoes','1 onion','4 garlic cloves','2 tbsp olive oil','500 ml vegetable stock','Salt and basil to taste'],
+    ['Heat the oven to 220°C. Halve the tomatoes and chop the onion. Toss with garlic and oil on a tray.','Roast for 25–30 minutes until soft. Transfer to a saucepan with the stock.','Simmer for 5 minutes, blend carefully until smooth and season. Finish with basil.']],
+  ['Vegetable Fried Rice','Asian-inspired','rice',15,10,2,
+    ['300 g freshly cooked rice','2 eggs','1 carrot, diced','100 g peas','2 tbsp soy sauce','1 tbsp neutral oil','2 spring onions'],
+    ['Prepare all vegetables and beat the eggs. Use freshly cooked rice or properly chilled leftover rice.','Heat oil in a large pan. Scramble the eggs until set, then add carrot and peas and cook until tender.','Add rice and soy sauce. Stir until piping hot throughout, then top with sliced spring onions.']],
+  ['Coconut Chickpea Curry','Indian-inspired','curry',10,25,3,
+    ['1 can (400 g) chickpeas, drained','1 onion, diced','2 garlic cloves, minced','1 tbsp grated ginger','2 tsp curry powder','400 ml coconut milk','200 g chopped tomatoes','1 tbsp oil'],
+    ['Heat oil in a saucepan. Cook onion for 6 minutes, then add garlic and ginger for 1 minute.','Stir in curry powder, tomatoes, chickpeas and coconut milk.','Simmer gently for 15–18 minutes until thickened. Season to taste and serve with rice.']],
+  ['Herbed Scrambled Eggs','American','eggs',5,6,2,
+    ['4 eggs','1 tbsp butter','1 tbsp chopped chives','2 tbsp milk','Salt and pepper'],
+    ['Beat eggs with milk and a pinch of salt.','Melt butter over low heat. Add eggs and stir gently until set throughout.','Fold in chives and season with pepper. Serve immediately.']],
+  ['Apple Cinnamon Oatmeal','Breakfast','oats',5,10,2,
+    ['80 g rolled oats','400 ml milk or water','1 apple, diced','½ tsp cinnamon','1 tbsp maple syrup'],
+    ['Combine oats, milk and cinnamon in a saucepan.','Add the apple and simmer for 8–10 minutes, stirring until the oats are tender.','Divide into bowls and drizzle with maple syrup.']],
+  ['Fluffy Yogurt Pancakes','Breakfast','pancakes',10,15,3,
+    ['150 g plain flour','2 tsp baking powder','1 egg','150 g plain yogurt','100 ml milk','1 tbsp sugar','1 tbsp oil'],
+    ['Mix flour, baking powder and sugar. Whisk egg, yogurt and milk separately.','Fold wet ingredients into dry until just combined. Warm a lightly oiled pan over medium heat.','Cook small rounds for 2–3 minutes per side until golden and cooked through.']],
+  ['Roasted Sweet Potato Wedges','Side dish','vegetables',10,30,2,
+    ['2 medium sweet potatoes','2 tbsp olive oil','1 tsp smoked paprika','½ tsp salt','½ tsp garlic powder'],
+    ['Heat the oven to 220°C. Scrub the sweet potatoes and cut into even wedges.','Toss with oil, paprika, salt and garlic powder. Spread in one layer on a tray.','Roast for 25–30 minutes, turning halfway, until tender and browned.']],
+  ['Quinoa Garden Bowl','Vegetarian','beans',15,20,2,
+    ['100 g quinoa','200 ml water','1 cucumber','1 carrot','½ avocado','2 tbsp lemon juice','2 tbsp olive oil'],
+    ['Rinse quinoa. Simmer in water for 15 minutes or until tender, then rest covered for 5 minutes.','Dice cucumber and avocado and grate the carrot.','Fluff quinoa, add vegetables and dress with lemon juice and oil. Season to taste.']],
+  ['Ginger Sesame Noodles','Asian-inspired','noodles',10,15,2,
+    ['200 g wheat noodles','2 tbsp soy sauce','1 tbsp sesame oil','1 tbsp grated ginger','1 carrot, shredded','2 spring onions'],
+    ['Cook noodles according to the packet and drain.','Warm sesame oil in a pan. Cook ginger and carrot for 3–4 minutes.','Toss with noodles and soy sauce until hot. Top with sliced spring onions.']],
+  ['Tomato Butter Chickpeas','Indian-inspired','chickpeas',10,20,3,
+    ['1 can (400 g) chickpeas, drained','400 g chopped tomatoes','1 onion, diced','2 tbsp butter','1 tsp ground cumin','½ tsp paprika','3 tbsp plain yogurt'],
+    ['Melt butter in a saucepan and cook onion for 6 minutes. Add cumin and paprika for 30 seconds.','Add tomatoes and chickpeas. Simmer for 15 minutes, stirring occasionally.','Remove from heat, stir in yogurt and season to taste.']],
+  ['Crispy Garlic Potatoes','Side dish','potatoes',10,35,3,
+    ['600 g baby potatoes','3 tbsp olive oil','3 garlic cloves, minced','1 tsp dried rosemary','Salt and pepper'],
+    ['Heat the oven to 220°C. Halve the potatoes and simmer in salted water for 8 minutes. Drain well.','Toss with oil, rosemary and pepper. Spread on a baking tray.','Roast for 25 minutes, turning once. Add garlic for the final 5 minutes and season.']],
+  ['Berry Yogurt Breakfast Cups','Breakfast','yogurt',10,0,2,
+    ['300 g plain Greek yogurt','150 g mixed berries','40 g rolled oats','1 tbsp honey'],
+    ['Wash the berries and slice any large strawberries.','Divide yogurt between two glasses and layer with berries and oats.','Drizzle with honey and serve immediately or refrigerate until ready to eat.']]
+];
+
+export const recipes = entries.map(([name,cuisine,photo,prepTimeMinutes,cookTimeMinutes,servings,ingredients,instructions], index) => ({
+  id: 'local-' + (index + 1), name, cuisine, prepTimeMinutes, cookTimeMinutes, servings, ingredients, instructions,
+  image: 'https://images.unsplash.com/photo-' + photos[photo] + '?auto=format&fit=crop&w=1100&q=80'
+}));
+

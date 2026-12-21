@@ -1,284 +1,59 @@
-// import React, { useState, useEffect } from 'react';
-// import { useParams, Link } from 'react-router-dom';
-// // import { useParams } from 'react-router-dom';
-// import axios from 'axios';
+import { useEffect, useState } from 'react';
+import { Link, useParams } from 'react-router-dom';
+import { recipes } from '../data/recipes';
 
-// // import React from 'react'
-// // import { useParams } from 'react-router-dom'
+const API = 'https://dummyjson.com/recipes/';
 
-// function ReceipeDetail() {
-//   const { id } = useParams();
-
-//   const [recipe, setRecipe] = useState({});
-//   const [loading,setLoading] = useState(true);
-//   const [errorMsg,setErrorMsg] = useState("");
-
-
-//   async function fetchRecipe(params) {
-//     try {
-//       const { data } = await axios.get(`https://dummyjson.com/recipes/${id}`);
-// console.log(data);
-// setRecipe(data);
-// setLoading(false);
-// //       const response = await axios.get("https://dummyjson.com/recipes");
-// //       console.log(response.data);
-// //       setRecipes(response.data.recipes);
-// //       console.log(data);
-// //       // console.error(error)
-// //        setRecipe(data);
-// // setLoading(false);
-//     } catch (error) {
-// setErrorMsg("Could not load recipe details, Please try  again.");
-//      }
-//      setLoading(false);
-//     }
-   
-
-
-//   useEffect(() => {
-//     fetchRecipe();
-//   }, []);
-//   if (loading) {
-//     return <p className="text-center py-6 text-muted">loading...</p>;
-//   }
-
-// //   if (errorMsg) {
-// //     return <p className="text-center py-6 text-red-500">{errorMsg}</p>;
-// //   }
-// if (!recipe) {
-//     return <p className="text-center py-6 text-red-500">Could not load recipe details. Please try again.</p>;
-//   }
-//   if(loading){
-//     return <p className='text-center py-6 text-muted'> loading...</p>
-//   }
-  
-
-// if (!recipe) {
-//   return <div className="p-8">Loading...</div>;
-// }
-//  if (errorMsg){
-//      return (
- 
-//     <main className="max-w-6xl mx-auto px-4 py-8">
-//       <Link
-//         to={"/"}
-//         className="text-accent hover:underline inline-flex items-center gap-1 mb-6"
-//       >
-//         <svg
-//           className="w-4 h-4 stroke-current fill-none"
-//           strokeWidth="2"
-//           viewBox="0 0 24 24"
-//         >
-//           <line x1="19" y1="12" x2="5" y2="12" />
-//           <polyline points="12 19 5 12 12 5" />
-//         </svg>
-//         Back to Home
-//       </Link>
-
-//       <div className="flex flex-col md:flex-row gap-8 mb-8">
-//         <img
-//           src={recipe.image}
-//           alt={recipe.name}
-//           className="w-full md:w-1/2 h-80 object-cover rounded-md border border-border"
-//         />
-//         <div className="md:w-1/2 flex flex-col justify-center">
-//           <h1 className="font-serif text-3xl font-bold text-text mb-2">
-//             {recipe.name}
-//           </h1>
-//           <p className="text-muted mb-4">
-//             {recipe.cuisine} - {recipe.difficulty}
-//           </p>
-//           <div className="flex items-center gap-1 mb-4 font-medium">
-//             <svg className="w-4 h-4 fill-accent" viewBox="0 0 24 24">
-//               <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-//             </svg>
-//             <span>
-//               {recipe.rating} ({recipe.reviewCount} reviews)
-//             </span>
-//           </div>
-//           <div className="grid grid-cols-2 gap-2 text-sm border-t border-border pt-4 mb-4">
-//             <p>
-//               <strong>Prep time:</strong> {recipe.prepTimeMinutes} mins
-//             </p>
-//             <p>
-//               <strong>Cook time:</strong> {recipe.cookTimeMinutes} mins
-//             </p>
-//             <p>
-//               <strong>Servings:</strong> {recipe.servings}
-//             </p>
-//             <p>
-//               <strong>Calories:</strong> {recipe.caloriesPerServing} kcal
-//             </p>
-//           </div>
-//           <p className="text-sm text-muted mb-1">
-//             <strong>Meal Type:</strong> {recipe?.mealType?.join(", ")}
-//           </p>
-//           <p className="text-sm text-muted">
-//             <strong>Tags:</strong> {recipe?.tags?.join(", ")}
-//           </p>
-//         </div>
-//       </div>
-
-//       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 border-t border-border pt-8">
-//         <div>
-//           <h2 className="font-serif text-xl font-bold mb-4">Ingredients</h2>
-//           <ul className="list-disc pl-5 space-y-1">
-//             {recipe.ingredients?.map((item, index) => (
-//               <li key={index}>{item}</li>
-//             ))}
-//           </ul>
-//         </div>
-//         <div>
-//           <h2 className="font-serif text-xl font-bold mb-4">Instructions</h2>
-//           <ol className="list-decimal pl-5 space-y-2">
-//             {recipe.instructions?.map((step, index) => (
-//               <li key={index}>{step}</li>
-//             ))}
-//           </ol>
-//         </div>
-//       </div>
-//    </main>
-//     );
-//   }
- 
-
-//   export default ReceipeDetail;
-
-
-import axios from "axios";
-import { useEffect, useState } from "react";
-import { Link, useParams } from "react-router";
-
-function RecipeDetail() {
+export default function RecipeDetail() {
   const { id } = useParams();
-
-  const [recipe, setRecipe] = useState({});
-  const [loading, setLoading] = useState(true);
-  const [errorMsg, setErrorMsg] = useState("");
-
-  async function fetchRecipe() {
-    try {
-      const { data } = await axios.get(`https://dummyjson.com/recipes/${id}`);
-      console.log(data);
-      setRecipe(data);
-    } catch (error) {
-      setErrorMsg("Could not load recipe details. Please try again.");
-    } finally {
-      setLoading(false);
-    }
-  }
+  const [result, setResult] = useState({ id: null, status: 'loading' });
+  const [checked, setChecked] = useState({});
 
   useEffect(() => {
-    fetchRecipe();
-  }, []);
+    if (id.startsWith('local-')) return undefined;
+    const controller = new AbortController();
+    fetch(`${API}${encodeURIComponent(id)}`, { signal: controller.signal })
+      .then(response => {
+        if (!response.ok) throw new Error(response.status === 404 ? 'We couldn’t find that recipe.' : 'The recipe could not be loaded.');
+        return response.json();
+      })
+      .then(data => setResult({ id, status: 'success', data }))
+      .catch(error => {
+        if (error.name !== 'AbortError') setResult({ id, status: 'error', message: error.message || 'A network issue interrupted the recipe.' });
+      });
+    return () => controller.abort();
+  }, [id]);
 
-  if (loading) {
-    return <p className="text-center py-6 text-muted">Loading...</p>;
-  }
+  const local = recipes.find(recipe => recipe.id === id);
+  const current = local ? { status: 'success', data: local }
+    : id.startsWith('local-') ? { status: 'error', message: 'We couldn’t find that recipe.' }
+    : result.id === id ? result : { status: 'loading' };
+  if (current.status === 'loading') return <main className="detail-shell status-panel" role="status"><span className="loader"/> Setting the table…</main>;
+  if (current.status === 'error') return <main className="detail-shell not-found-detail"><p className="eyebrow">A SMALL DETOUR</p><h1>{current.message}</h1><Link to="/" className="text-button">← Back to the collection</Link></main>;
 
-  if (errorMsg) {
-    return (
-      <main className="max-w-6xl mx-auto px-4 py-8">
-        <Link
-          to="/"
-          className="text-accent hover:underline inline-flex items-center gap-1 mb-4"
-        >
-          <svg
-            className="w-4 h-4 stroke-current fill-none"
-            strokeWidth="2"
-            viewBox="0 0 24 24"
-          >
-            <line x1="19" y1="12" x2="5" y2="12" />
-            <polyline points="12 19 5 12 12 5" />
-          </svg>
-          Back to Home
-        </Link>
-        <p className="text-accent">{errorMsg || "Recipe not found."}</p>
-      </main>
-    );
-  }
+  const recipe = current.data;
+  const checkedForRecipe = checked[id] || {};
+  const setIngredientChecked = (index, value) => setChecked(previous => ({ ...previous, [id]: { ...previous[id], [index]: value } }));
+  const meta = [['PREP', recipe.prepTimeMinutes != null && `${recipe.prepTimeMinutes} min`], ['COOK', recipe.cookTimeMinutes != null && `${recipe.cookTimeMinutes} min`], ['SERVES', recipe.servings], ['CALORIES', recipe.caloriesPerServing != null && `${recipe.caloriesPerServing} kcal`]].filter(([, value]) => value !== false && value != null);
 
-  return (
-    <main className="max-w-6xl mx-auto px-4 py-8">
-      <Link
-        to={"/"}
-        className="text-accent hover:underline inline-flex items-center gap-1 mb-6"
-      >
-        <svg
-          className="w-4 h-4 stroke-current fill-none"
-          strokeWidth="2"
-          viewBox="0 0 24 24"
-        >
-          <line x1="19" y1="12" x2="5" y2="12" />
-          <polyline points="12 19 5 12 12 5" />
-        </svg>
-        Back to Home
-      </Link>
-
-      <div className="flex flex-col md:flex-row gap-8 mb-8">
-        <img
-          src={recipe.image}
-          alt={recipe.name}
-          className="w-full md:w-1/2 h-80 object-cover rounded-md border border-border"
-        />
-        <div className="md:w-1/2 flex flex-col justify-center">
-          <h1 className="font-serif text-3xl font-bold text-text mb-2">
-            {recipe.name}
-          </h1>
-          <p className="text-muted mb-4">
-            {recipe.cuisine} - {recipe.difficulty}
-          </p>
-          <div className="flex items-center gap-1 mb-4 font-medium">
-            <svg className="w-4 h-4 fill-accent" viewBox="0 0 24 24">
-              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-            </svg>
-            <span>
-              {recipe.rating} ({recipe.reviewCount} reviews)
-            </span>
-          </div>
-          <div className="grid grid-cols-2 gap-2 text-sm border-t border-border pt-4 mb-4">
-            <p>
-              <strong>Prep time:</strong> {recipe.prepTimeMinutes} mins
-            </p>
-            <p>
-              <strong>Cook time:</strong> {recipe.cookTimeMinutes} mins
-            </p>
-            <p>
-              <strong>Servings:</strong> {recipe.servings}
-            </p>
-            <p>
-              <strong>Calories:</strong> {recipe.caloriesPerServing} kcal
-            </p>
-          </div>
-          <p className="text-sm text-muted mb-1">
-            <strong>Meal Type:</strong> {recipe?.mealType?.join(", ")}
-          </p>
-          <p className="text-sm text-muted">
-            <strong>Tags:</strong> {recipe?.tags?.join(", ")}
-          </p>
-        </div>
+  return <main className="detail-shell">
+    <Link to="/" className="back-link">← <span>Back to the collection</span></Link>
+    <section className="detail-hero">
+      <div className="detail-photo"><img src={recipe.image} alt={recipe.name} onError={event => { event.currentTarget.style.visibility = 'hidden'; }}/></div>
+      <div className="detail-intro"><p className="eyebrow">{[recipe.cuisine, recipe.difficulty].filter(Boolean).join(' · ') || 'FROM THE COLLECTION'}</p><h1>{recipe.name}</h1>
+        {recipe.rating != null && <p className="rating">★ {recipe.rating.toFixed(1)}{recipe.reviewCount != null && <span> · {recipe.reviewCount} reviews</span>}</p>}
+        {recipe.tags?.length > 0 && <div className="tag-list">{recipe.tags.map(tag => <span key={tag}>{tag}</span>)}</div>}
       </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 border-t border-border pt-8">
-        <div>
-          <h2 className="font-serif text-xl font-bold mb-4">Ingredients</h2>
-          <ul className="list-disc pl-5 space-y-1">
-            {recipe.ingredients?.map((item, index) => (
-              <li key={index}>{item}</li>
-            ))}
-          </ul>
-        </div>
-        <div>
-          <h2 className="font-serif text-xl font-bold mb-4">Instructions</h2>
-          <ol className="list-decimal pl-5 space-y-2">
-            {recipe.instructions?.map((step, index) => (
-              <li key={index}>{step}</li>
-            ))}
-          </ol>
-        </div>
-      </div>
-    </main>
-  );
+    </section>
+    {meta.length > 0 && <section className="meta-strip" aria-label="Recipe details">{meta.map(([label, value]) => <div className="meta-item" key={label}><span>{label}</span><b>{value}</b></div>)}</section>}
+    {recipe.mealType?.length > 0 && <p className="meal-type">A lovely fit for <b>{recipe.mealType.join(', ')}</b></p>}
+    <section className="recipe-method">
+      <div className="ingredients"><div className="section-number">01 / PREPARE</div><h2>What you’ll need</h2><p className="muted-intro">Ingredients from this recipe.</p><ul>
+        {recipe.ingredients?.map((item, index) => <li key={`${item}-${index}`}><label className={checkedForRecipe[index] ? 'ingredient-done' : ''}><input type="checkbox" checked={!!checkedForRecipe[index]} onChange={event => setIngredientChecked(index, event.target.checked)}/><span className="checkmark" aria-hidden="true"/>{item}</label></li>)}
+      </ul></div>
+      <div className="instructions"><div className="section-number">02 / MAKE IT</div><h2>Let’s get cooking</h2><div className="instruction-list">
+        {recipe.instructions?.map((step, index) => <article key={`${step}-${index}`}><span className="step-number">{String(index + 1).padStart(2, '0')}</span><p>{step}</p></article>)}
+      </div></div>
+    </section>
+  </main>;
 }
-
-export default RecipeDetail;
