@@ -1,7 +1,16 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { recipes } from '../src/data/recipes.js';
 
-const template = await readFile('dist/index.html', 'utf8');
+const publisherId = process.env.ADSENSE_PUBLISHER_ID?.trim();
+if (publisherId && !/^pub-\d{16}$/.test(publisherId)) {
+  throw new Error('ADSENSE_PUBLISHER_ID must be pub- followed by 16 digits');
+}
+let template = await readFile('dist/index.html', 'utf8');
+if (publisherId) {
+  template = template.replace('</head>', '<meta name="google-adsense-account" content="ca-' + publisherId + '" /></head>');
+  await writeFile('dist/index.html', template);
+  await writeFile('dist/ads.txt', 'google.com, ' + publisherId + ', DIRECT, f08c47fec0942fa0\n');
+}
 const siteUrl = (process.env.SITE_URL || 'https://recipe-project-pearl.vercel.app').replace(/\/$/, '');
 if (siteUrl && !/^https?:\/\/[^/]+/.test(siteUrl)) throw new Error('SITE_URL must be a full website URL');
 const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

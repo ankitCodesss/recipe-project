@@ -25,3 +25,9 @@ Run npm run lint and npm run build.
 ## Search visibility
 
 The production build generates readable HTML and recipe structured data for each local recipe. Set the SITE_URL environment variable to your published website origin when building to also generate a sitemap and canonical links. Host the contents of dist and enable SPA fallback for other routes. Submit the sitemap in Google Search Console after verifying your domain. Search rankings and approval for ads are not guaranteed.
+
+## AdSense preparation
+
+After creating your AdSense account, set the Vercel build environment variable ADSENSE_PUBLISHER_ID to your own publisher ID (pub- followed by 16 digits). Redeploy. The build adds Google's verification meta tag and ads.txt to the homepage and recipe pages as appropriate. Check the homepage source and /ads.txt, then request a review in AdSense Sites. No ad scripts run in this version.
+
+Before enabling ads, update the privacy notice to describe the actual services and configure any consent messaging required for your visitors. After approval, use the AdSense account's provided code to enable ads. Approval is up to Google.
