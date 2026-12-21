@@ -8,15 +8,39 @@ import { recipes as collection } from '../data/recipes';
 export default function Home() {
   const [recipes, setRecipes] = useState([]); const [query, setQuery] = useState(''); const [draft, setDraft] = useState('');
   const [total, setTotal] = useState(0); const [loading, setLoading] = useState(true); const [error, setError] = useState(''); const requestId = useRef(0); const gridRef = useRef(null);
-  function load(search = '', skip = 0) {
+  async function load(search = '', skip = 0) {
+    const request = ++requestId.current;
+    setLoading(true);
+    setError('');
     const terms = search.toLowerCase().split(/\s+/).filter(Boolean);
-    const matches = collection.filter(recipe => terms.every(term =>
+    const local = collection.filter(recipe => terms.every(term =>
       [recipe.name, recipe.cuisine, ...recipe.ingredients].join(' ').toLowerCase().includes(term)
     ));
-    setRecipes(current => skip ? [...current, ...matches.slice(skip, skip + 9)] : matches.slice(0, 9));
-    setTotal(matches.length);
-    setLoading(false);
-    setError('');
+    const localPage = local.slice(skip, skip + 9);
+    const remoteSkip = Math.max(0, skip - local.length);
+    const remoteLimit = 9 - localPage.length;
+    try {
+      const url = new URL(search ? 'https://dummyjson.com/recipes/search' : 'https://dummyjson.com/recipes');
+      url.searchParams.set('skip', String(remoteSkip));
+      url.searchParams.set('limit', String(remoteLimit || 1));
+      if (search) url.searchParams.set('q', search);
+      const response = await fetch(url);
+      if (!response.ok) throw new Error('Recipe collection could not be loaded.');
+      const data = await response.json();
+      if (request !== requestId.current) return;
+      const page = [...localPage, ...(remoteLimit ? data.recipes : [])];
+      setRecipes(current => skip ? [...current, ...page] : page);
+      setTotal(local.length + data.total);
+    } catch {
+      if (request !== requestId.current) return;
+      if (!skip) {
+        setRecipes(localPage);
+        setTotal(local.length);
+      }
+      setError('The additional recipe collection could not be loaded. Please try again.');
+    } finally {
+      if (request === requestId.current) setLoading(false);
+    }
   }
   useEffect(() => {
     const requestSequence = requestId;
